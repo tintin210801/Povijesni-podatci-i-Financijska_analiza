@@ -2,7 +2,7 @@ import yfinance as yf
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-
+import os
 # Učitavanje spremljenih podataka
 Data = pd.read_csv("podaci.csv", header=[0, 1], index_col=0, parse_dates=True)
 Price = Data['Close'].ffill().bfill()
@@ -38,7 +38,7 @@ for ticker in tickers:
         plt.grid(True, linestyle=":", alpha=0.5)
         plt.legend(loc="upper left")
         
-        plt.savefig(f"Bollingerove_trake_{ticker}.png", dpi=300, bbox_inches='tight')
+        plt.savefig(f"slike/Bollingerove_trake_{ticker}.png", dpi=300, bbox_inches='tight')
         print(f"Grafikon za {ticker} spremljen")
         plt.close()
         
@@ -116,7 +116,7 @@ def create_subplots(tickers_list, start_idx, fig_num):
     
     plt.tight_layout()
     filename = f"Podgrafovi_Bollinger_{fig_num}.png"
-    plt.savefig(filename, dpi=300, bbox_inches='tight')
+    plt.savefig(f"slike/bolingerove_trake.png", dpi=300, bbox_inches='tight')
     print(f"Podgrafovi spremljeni kao '{filename}'")
     plt.close()
 
@@ -192,7 +192,7 @@ try:
         axes[j].axis('off')
 
     plt.tight_layout()
-    plt.savefig("Svi_tickeri_Bollinger_kompletno.png", dpi=300, bbox_inches='tight')
+    plt.savefig("slike/Svi_tickeri_Bollinger_kompletno.png", dpi=300, bbox_inches='tight')
     print("Podgrafovi spremljeni kao 'Svi_tickeri_Bollinger_kompletno.png'")
     plt.close()
     
@@ -277,7 +277,7 @@ try:
         plt.grid(True, linestyle=':', alpha=0.5)
         plt.legend(['Prosjek', 'Signal'])
         plt.tight_layout()
-        plt.savefig("Bollinger_sirina_kanala.png", dpi=300, bbox_inches='tight')
+        plt.savefig("slike/Bollinger_sirina_kanala.png", dpi=300, bbox_inches='tight')
         print("Grafikon širine kanala spremljen kao 'Bollinger_sirina_kanala.png'")
         plt.close()
         

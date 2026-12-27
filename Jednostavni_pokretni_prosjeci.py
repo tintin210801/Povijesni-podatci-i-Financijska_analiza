@@ -48,5 +48,5 @@ for j in range(i+1, len(axes)):
     axes[j].axis('off')
 
 plt.tight_layout()
-plt.savefig("Svi_tickeri_SMA.png", dpi=300, bbox_inches='tight')
+plt.savefig("slike/Svi_tickeri_SMA.png", dpi=300, bbox_inches='tight')
 print("Grafikon spremljen kao 'Svi_tickeri_SMA.png'")

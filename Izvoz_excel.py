@@ -444,11 +444,11 @@ def generiraj_excel_izvjestaj(csv_path="podaci.csv", excel_path="Financijski_Izv
             if row_idx % 2 == 1:
                 cell.fill = fill_zebra
 
-    # ==========================================
-    # TAB 6: VIZUALIZACIJA (GRAFIKONI)
-    # ==========================================
+# ==========================================
+# TAB 6: VIZUALIZACIJA (GRAFIKONI)
+# ==========================================
     ws6 = wb.create_sheet(title="Vizualizacija")
-    ws6.views.sheetView[0].showGridLines = False
+    ws6.sheet_view.showGridLines = False
 
     ws6["B2"] = "VIZUALIZACIJA PODATAKA"
     ws6["B2"].font = Font(name="Arial", size=20, bold=True, color="203764")
@@ -461,47 +461,68 @@ def generiraj_excel_izvjestaj(csv_path="podaci.csv", excel_path="Financijski_Izv
         "rolling_volatilnost_podgrafovi.png", "Svi_tickeri_RSI.png", "Svi_tickeri_Sezonalnost_dani.png",
         "Svi_tickeri_Sezonalnost_mjeseci.png", "Svi_tickeri_SMA.png"
     ]
-
+    folder = "slike"
     trenutni_red = 5
     stupci_za_slike = ["B", "L"]
+    kolone_brojevi = {"B": 2, "L": 12}
     brojac_slika = 0
 
     print("[PROCES] Ugrađivanje grafikona u Excel galeriju...")
     for naziv_slike in popis_slika:
-        if os.path.exists(naziv_slike):
-            img = OpenpyxlImage(naziv_slike)
-            img.width = 550
-            img.height = 300
-            
-            pozicija_stupac = stupci_za_slike[brojac_slika % 2]
-            celija_sidro = f"{pozicija_stupac}{trenutni_red}"
-            
-            opis_celija = ws6.cell(row=trenutni_red - 1, column=2 if pozicija_stupac == "B" else 12)
-            opis_celija.value = f"Grafikon: {naziv_slike.replace('.png', '').replace('_', ' ').upper()}"
-            opis_celija.font = font_bold
-            
-            ws6.add_image(img, celija_sidro)
-            if brojac_slika % 2 == 1:
-                trenutni_red += 20
-            brojac_slika += 1
-        else:
-            print(f"  [-] Preskočeno: {naziv_slike} nije pronađen.")
+        putanja_do_slike = os.path.join(folder, naziv_slike)
+
+        if not os.path.exists(putanja_do_slike):
+            print(f"  [-] Preskočeno: {putanja_do_slike} nije pronađen.")
+            continue
+
+        try:
+            img = OpenpyxlImage(putanja_do_slike)
+        except Exception as e:
+            print(f"  [!] Greška pri učitavanju slike {naziv_slike}: {e}")
+            continue
+
+        img.width = 550
+        img.height = 300
+
+        pozicija_stupac = stupci_za_slike[brojac_slika % 2]
+        celija_sidro = f"{pozicija_stupac}{trenutni_red}"
+
+        # Opis iznad slike
+        opis_celija = ws6.cell(
+            row=trenutni_red - 1,
+            column=kolone_brojevi[pozicija_stupac]
+        )
+        opis_celija.value = (
+            f"Grafikon: {naziv_slike.replace('.png', '').replace('_', ' ').upper()}"
+        )
+        opis_celija.font = font_bold
+
+        ws6.add_image(img, celija_sidro)
+
+        # Nakon druge slike u redu, prijeđi na novi red
+        if brojac_slika % 2 == 1:
+            trenutni_red += 20
+
+        brojac_slika += 1
 
     if brojac_slika == 0:
-        ws6["B5"] = "Nema pronađenih grafikona (.png datoteka) u mapi projekta."
+        ws6["B5"] = f"Nema pronađenih grafikona (.png datoteka) u mapi '{folder}'."
+        ws6["B5"].font = font_subtitle
+    else:
+        print(f"[INFO] Ugrađeno {brojac_slika} grafikona u tab 'Vizualizacija'.")
 
-    # Automatsko podešavanje širine stupaca
-    for ws in wb.worksheets:
-        for col in ws.columns:
-            max_len = 0
-            col_letter = get_column_letter(col[0].column)
-            for cell in col:
-                val_str = str(cell.value or '')
-                if val_str.startswith('='):
-                    val_str = "Formula_Length_Est"
-                if len(val_str) > max_len:
-                    max_len = len(val_str)
-            ws.column_dimensions[col_letter].width = max(max_len + 3, 12)
+        # Automatsko podešavanje širine stupaca
+        for ws in wb.worksheets:
+            for col in ws.columns:
+                max_len = 0
+                col_letter = get_column_letter(col[0].column)
+                for cell in col:
+                    val_str = str(cell.value or '')
+                    if val_str.startswith('='):
+                        val_str = "Formula_Length_Est"
+                    if len(val_str) > max_len:
+                        max_len = len(val_str)
+                ws.column_dimensions[col_letter].width = max(max_len + 3, 12)
 
     wb.save(excel_path)
     print(f"[USPJEH] Excel izvještaj je spremljen pod: {excel_path}")

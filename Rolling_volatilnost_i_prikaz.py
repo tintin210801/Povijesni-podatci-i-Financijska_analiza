@@ -36,5 +36,5 @@ for j in range(i+1, len(axes)):
     axes[j].axis('off')
 
 plt.tight_layout()
-plt.savefig("rolling_volatilnost_podgrafovi.png", dpi=300, bbox_inches='tight')
+plt.savefig("slike/rolling_volatilnost_podgrafovi.png", dpi=300, bbox_inches='tight')
 print("Grafikon spremljen kao 'rolling_volatilnost_podgrafovi.png'")

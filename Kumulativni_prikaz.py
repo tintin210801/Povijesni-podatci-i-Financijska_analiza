@@ -16,6 +16,6 @@ plt.grid(True, linestyle=':', alpha=0.6)
 plt.legend(title="Tickeri")
 
 # Sprema grafikon kao sliku u tvoj projekt
-plt.savefig("Kumulativni prikaz.png", dpi=300, bbox_inches='tight')
+plt.savefig("slike/Kumulativni prikaz.png", dpi=300, bbox_inches='tight')
 print("Grafikon je uspješno spremljen kao 'Kumulativni prikaz.png'!")
 plt.close()
