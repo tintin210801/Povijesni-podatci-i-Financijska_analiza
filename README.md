@@ -1,5 +1,4 @@
-**Projekt 1:**
-Analiza povijesnih podataka, uređenje podataka i osnovni tehnički indikatori
+**Analiza povijesnih podataka, uređenje podataka i osnovni tehnički indikatori**
 
 Ovaj projekt automatski preuzima povijesne podatke za odabrane financijske instrumente te ih uređuje zatim provodi statističku i tehničku analizu.
 
